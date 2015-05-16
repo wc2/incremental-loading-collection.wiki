@@ -18,7 +18,7 @@ To use the **IncrementalLoadingCollection\<T\>** you must provide the class with
 4. Right click over the Project in **Solution Explorer** and select **Manage NuGet Packages...**
 5. With **Online|nuget.org** selected, search for *IncrementalLoadingCollection*
 6. Select **Install** to install the package
-7. Open *MainPage.xaml**
+7. Open **MainPage.xaml**
 8. Add the following code inside the default **Grid**
 
 ---
@@ -49,7 +49,7 @@ To use the **IncrementalLoadingCollection\<T\>** you must provide the class with
         }
     }
 ---
-12. Open *MainPage.xaml.cs**
+12. Open **MainPage.xaml.cs**
 13. Add the following code after the **this.Initialize();**
 
 ---
