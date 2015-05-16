@@ -12,29 +12,22 @@ To use the **IncrementalLoadingCollection\<T\>** you must provide the class with
 
 # Walkthrough
 
-## Create a new project
-
 1. Select **File|New|Project...** in **Visual Studio 2013**
 2. Select **Blank App (Windows)** from **Templates|Visual C#|Store Apps**
 3. **Name** the project then click **OK**
 4. Right click over the Project in **Solution Explorer** and select **Manage NuGet Packages...**
 5. With **Online|nuget.org** selected, search for *IncrementalLoadingCollection*
 6. Select **Install** to install the package
-
-*Note that the IncrementalLoadingCollection is implemented as a Portable Class Library for Universal apps, so you can use it in apps targeting Windows, Windows Phone, or Universal apps.*
-
-## Add a ListView control
-1. Open *MainPage.xaml**
-2. Add the following code inside the default
+7. Open *MainPage.xaml**
+8. Add the following code inside the default **Grid**
 
     `<ListView x:Name="ListView" /\>`
 
-## Create a virtualised data source
-1. Right click over the Project in **Solution Explorer** and select **Add|Class**
-2. Name the class **GeneratingDataSource.cs**
-3. Add the following code into the file:
+9. Right click over the Project in **Solution Explorer** and select **Add|Class**
+10. Name the class **GeneratingDataSource.cs**
+11. Add the following code into the file:
 
-    public class GeneratingDataSource : IVirtualisedDataSource<int>
+    `public class GeneratingDataSource : IVirtualisedDataSource<int>
     {
         private readonly int _count;
 
@@ -52,8 +45,13 @@ To use the **IncrementalLoadingCollection\<T\>** you must provide the class with
         {
             return Task.FromResult(Enumerable.Range((int)startIndex, (int)count));
         }
-    }
+    }`
 
-## Create an instance of **IncrementalLoadingCollection\<T\>**
+12. Open *MainPage.xaml.cs**
+13. Add the following code after the **this.Initialize();**
 
-## Bind the ItemsSource
+`var dataSource = new GeneratingDataSource();
+var collection = new IncrementalLoadingCollection<int>(dataSource);
+ListView.ItemsSource = collection;`
+
+*Note that the IncrementalLoadingCollection is implemented as a Portable Class Library for Universal apps, so you can use it in apps targeting Windows, Windows Phone, or Universal apps.*
